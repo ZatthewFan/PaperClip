@@ -4,6 +4,7 @@ import UserTradePopup from "./UserTradePopup"
 import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
 import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
 import Button from "@mui/material/Button";
+import TradeRating from "./TradeRating";
 
 const BACKEND_URL = "http://localhost:3001";
 
@@ -28,6 +29,7 @@ const InMessageTradePanel = ({ currentUser, otherUser }) => {
 	const [otherUserConfirmation, setOtherUserConfirmation] = useState(null);
 	const [otherUsername, setOtherUsername] = useState("");
 	const [isPopupOpen, setIsPopupOpen] = useState(false);
+	const [isTradeCompleted, setIsTradeCompleted] = useState(false);
 
 	const loadTrades = () => {
 		getTradesFor2Users(currentUser, otherUser).then((trades) => {
@@ -182,6 +184,7 @@ const InMessageTradePanel = ({ currentUser, otherUser }) => {
 				)
 			)
 		);
+		setIsTradeCompleted(true);
 	};
 
 	let middleSectionText = "";
@@ -253,6 +256,10 @@ const InMessageTradePanel = ({ currentUser, otherUser }) => {
 					onClose={() => setIsPopupOpen(false)}
 				/>
 			)}
+
+			{isTradeCompleted &&
+				<TradeRating />
+			}
 		</>
 	);
 };

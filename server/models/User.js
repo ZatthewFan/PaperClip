@@ -20,6 +20,7 @@ const UserSchema = new Schema(
 		userPreferences: { type: [userPreferenceSchema], default: [] },
 		isPrivate: { type: Boolean, default: false },
 		profilePicture: { type: String, default: null },
+		trust: { type: [Number], default: [0, 0]}
 	},
 	{ timestamps: true, collection: "Users" }
 );

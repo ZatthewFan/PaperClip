@@ -177,7 +177,7 @@ const getUser = async (req, res) => {
 const updateUser = async (req, res) => {
 	try {
 		const { id } = req.params;
-		const { username, tradingRadius, name, email, city, country, lat, lon } =
+		const { username, tradingRadius, name, email, city, country, lat, lon, score } =
 			req.body;
 
 		const user = await User.findById(id);
@@ -213,6 +213,10 @@ const updateUser = async (req, res) => {
 		if (tradingRadius) updateData.tradingRadius = tradingRadius;
 		if (lat !== undefined) updateData.lat = lat;
 		if (lon !== undefined) updateData.lon = lon;
+		if (score === 0 || score === 1) {
+			const [current, total] = user.trust || [0, 0];
+			updateData.trust = [current + score, total + 1];
+		}
 
 		const updatedUser = await User.findByIdAndUpdate(id, updateData, {
 			new: true,
@@ -234,6 +238,7 @@ const updateUser = async (req, res) => {
 			inventory: updatedUser.inventory,
 			userPreferences: updatedUser.userPreferences,
 			profilePicture: updatedUser.profilePicture,
+			trust: updatedUser.trust,
 			createdAt: updatedUser.createdAt,
 			updatedAt: updatedUser.updatedAt,
 		};
